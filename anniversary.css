@@ -30,10 +30,10 @@
 
 .anniversary-entries-overlay {
   position: absolute;
-  top: 28%;
+  top: 36%;
   left: 11.5%;
   width: 77%;
-  height: 61.5%;
+  height: 52%;
   display: grid;
   grid-template-rows: repeat(8, minmax(0, 1fr));
   gap: 10px;
@@ -98,10 +98,10 @@
 
 @media (max-width: 860px) {
   .anniversary-entries-overlay {
-    top: 27%;
+    top: 36%;
     left: 10.5%;
     width: 79%;
-    height: 63%;
+    height: 52%;
     gap: 6px;
     padding: 6px 10px 14px;
   }
