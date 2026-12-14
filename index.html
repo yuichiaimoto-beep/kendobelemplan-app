@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plano de Treino</title>
+  <link rel="stylesheet" href="./anniversary.css">
   <style>
     :root {
       --bg: #f4efe5;
@@ -162,7 +163,30 @@
       </div>
     </section>
 
+    <h2 class="section-title">Aniversariantes do mês</h2>
+    <section class="anniversary-section" aria-label="Aniversariantes do mês">
+      <p class="anniversary-status" id="anniversary-status" role="status">Carregando aniversários...</p>
+      <div class="anniversary-card-stage" id="anniversary-stage" hidden>
+        <div class="anniversary-card-frame">
+          <img class="anniversary-card-image" src="./anniversary-image.png" alt="Cartão Feliz aniversário">
+          <div class="anniversary-entries-overlay" id="anniversary-entries" aria-live="polite"></div>
+        </div>
+      </div>
+      <nav class="anniversary-pagination" id="anniversary-pagination" aria-label="Páginas de aniversariantes" hidden>
+        <button type="button" id="anniversary-prev">Anterior</button>
+        <span id="anniversary-page-label"></span>
+        <button type="button" id="anniversary-next">Próxima</button>
+      </nav>
+    </section>
+
   </main>
+
+  <template id="anniversary-entry-template">
+    <article class="anniversary-entry-card">
+      <p class="anniversary-entry-birthday"></p>
+      <p class="anniversary-entry-name"></p>
+    </article>
+  </template>
 
   <script>
     const monthNames = [
@@ -283,5 +307,6 @@
 
     loadSchedule();
   </script>
+  <script src="./anniversary.js"></script>
 </body>
 </html>
