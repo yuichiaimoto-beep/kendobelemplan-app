@@ -1,5 +1,10 @@
 const ANNIVERSARY_CSV_PATH = "./anivesarydata.csv";
-const ANNIVERSARIES_PER_PAGE = 8;
+
+function getAnniversariesPerPage() {
+  if (window.innerWidth <= 600) return 3;
+  if (window.innerWidth <= 860) return 4;
+  return 6;
+}
 
 const anniversaryStage = document.querySelector("#anniversary-stage");
 const anniversaryStatus = document.querySelector("#anniversary-status");
@@ -42,9 +47,14 @@ function parseAnniversaryCsv(csvText) {
 function renderAnniversaryPage() {
   anniversaryEntries.replaceChildren();
   const fragment = document.createDocumentFragment();
-  const start = anniversaryPage * ANNIVERSARIES_PER_PAGE;
+  const perPage = getAnniversariesPerPage();
+  const pageCount = Math.ceil(monthlyAnniversaries.length / perPage);
+  anniversaryPage = Math.min(anniversaryPage, pageCount - 1);
+  const start = anniversaryPage * perPage;
+  const visibleEntries = monthlyAnniversaries.slice(start, start + perPage);
+  anniversaryEntries.style.setProperty("--anniversary-visible-count", visibleEntries.length);
 
-  monthlyAnniversaries.slice(start, start + ANNIVERSARIES_PER_PAGE).forEach((entry) => {
+  visibleEntries.forEach((entry) => {
     const node = anniversaryTemplate.content.firstElementChild.cloneNode(true);
     node.querySelector(".anniversary-entry-birthday").textContent = entry.birthday;
     node.querySelector(".anniversary-entry-name").textContent = entry.name;
@@ -53,7 +63,6 @@ function renderAnniversaryPage() {
 
   anniversaryEntries.appendChild(fragment);
 
-  const pageCount = Math.ceil(monthlyAnniversaries.length / ANNIVERSARIES_PER_PAGE);
   anniversaryPagination.hidden = pageCount <= 1;
   anniversaryPageLabel.textContent = `${anniversaryPage + 1} / ${pageCount}`;
   anniversaryPrev.disabled = anniversaryPage === 0;
@@ -68,10 +77,20 @@ anniversaryPrev.addEventListener("click", () => {
 });
 
 anniversaryNext.addEventListener("click", () => {
-  if ((anniversaryPage + 1) * ANNIVERSARIES_PER_PAGE < monthlyAnniversaries.length) {
+  if ((anniversaryPage + 1) * getAnniversariesPerPage() < monthlyAnniversaries.length) {
     anniversaryPage += 1;
     renderAnniversaryPage();
   }
+});
+
+let previousPageSize = getAnniversariesPerPage();
+window.addEventListener("resize", () => {
+  const pageSize = getAnniversariesPerPage();
+  if (monthlyAnniversaries.length && pageSize !== previousPageSize) {
+    anniversaryPage = 0;
+    renderAnniversaryPage();
+  }
+  previousPageSize = pageSize;
 });
 
 async function loadAnniversaries() {

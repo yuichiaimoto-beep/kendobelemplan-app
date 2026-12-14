@@ -35,7 +35,8 @@
   width: 77%;
   height: 52%;
   display: grid;
-  grid-template-rows: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--anniversary-visible-count, 1), max-content);
+  align-content: start;
   gap: 10px;
   padding: 12px 14px 18px;
 }
@@ -63,14 +64,11 @@
 }
 
 .anniversary-entry-name {
-  margin-top: 12px;
+  margin-top: 8px;
   font-size: clamp(16px, 1.65vw, 23px);
   font-weight: 700;
   line-height: 1.15;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .anniversary-pagination {
@@ -111,7 +109,18 @@
   }
 
   .anniversary-entry-name {
-    margin-top: 10px;
+    margin-top: 6px;
     font-size: clamp(11px, 2vw, 18px);
+  }
+}
+
+@media (max-width: 600px) {
+  .anniversary-entry-birthday {
+    font-size: clamp(11px, 2.5vw, 15px);
+  }
+
+  .anniversary-entry-name {
+    margin-top: 4px;
+    font-size: clamp(10px, 2vw, 13px);
   }
 }

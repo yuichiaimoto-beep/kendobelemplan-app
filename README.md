@@ -15,7 +15,7 @@ Static training schedule site for GitHub and Vercel.
 2. Commit and push to GitHub
 3. Vercel redeploys automatically
 
-The birthday section shows people whose birthdays are in the visitor's current month. After changing `anniversary-app/anivesarydata.csv`, copy the updated CSV to this repository and deploy it. The source card design and image are reused here. Months with more than eight people have page controls.
+The birthday section shows people whose birthdays are in the visitor's current month. After changing `anniversary-app/anivesarydata.csv`, copy the updated CSV to this repository and deploy it. The source card design and image are reused here. Page controls appear when the monthly list exceeds the available space.
 
 ## Deploy
 
